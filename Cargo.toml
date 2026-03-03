@@ -1,0 +1,23 @@
+[workspace]
+members = ["libsql-sqlx-core", "libsql-sqlx", "libsql-sqlx-macros"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+
+[workspace.dependencies]
+sqlx-core = { version = "0.8", features = ["_rt-tokio"] }
+libsql = "0.9"
+tokio = { version = "1", features = ["full"] }
+futures-core = "0.3"
+futures-util = "0.3"
+url = "2"
+log = "0.4"
+tracing = "0.1"
+percent-encoding = "2"
+either = "1"
+
+[patch.crates-io]
+sqlx-macros-core = { path = "vendor/sqlx-macros-core" }

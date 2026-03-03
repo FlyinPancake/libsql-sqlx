@@ -1,0 +1,33 @@
+[package]
+name = "libsql-sqlx"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "SQLx driver for libSQL/Turso databases"
+
+[features]
+chrono = ["libsql-sqlx-core/chrono"]
+time = ["libsql-sqlx-core/time"]
+uuid = ["libsql-sqlx-core/uuid"]
+json = ["libsql-sqlx-core/json"]
+offline = ["libsql-sqlx-core/offline"]
+migrate = ["libsql-sqlx-core/migrate"]
+any = ["libsql-sqlx-core/any"]
+macros = ["dep:libsql-sqlx-macros", "libsql-sqlx-core/macros"]
+
+[dependencies]
+libsql-sqlx-core = { path = "../libsql-sqlx-core" }
+libsql-sqlx-macros = { path = "../libsql-sqlx-macros", optional = true }
+sqlx-core = { workspace = true }
+futures-core = { workspace = true }
+futures-util = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["full"] }
+either = { workspace = true }
+chrono = { version = "0.4", features = ["std", "clock"] }
+time = { version = "0.3", features = ["formatting", "parsing", "macros"] }
+uuid = { version = "1" }
+serde = { version = "1", features = ["derive"] }
+sqlx = { version = "0.8", default-features = false, features = ["macros", "_rt-tokio"] }
+testcontainers = "0.24"

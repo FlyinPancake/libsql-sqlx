@@ -1,0 +1,20 @@
+{
+  "db_name": "libSQL",
+  "query": "SELECT 1 as id",
+  "describe": {
+    "columns": [
+      {
+        "name": "id",
+        "ordinal": 0,
+        "type_info": "Null"
+      }
+    ],
+    "parameters": {
+      "Right": 0
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "84f9dd5186329840cb6035c037e9caa14e638b15936092d1de266f9a580c386a"
+}

@@ -1,0 +1,16 @@
+[package]
+name = "libsql-sqlx-macros"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Proc macros for libsql-sqlx query checking"
+
+[lib]
+proc-macro = true
+
+[dependencies]
+libsql-sqlx-core = { path = "../libsql-sqlx-core", features = ["macros"] }
+sqlx-macros-core = { version = "=0.8.6", features = ["macros", "_rt-tokio"] }
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full"] }
